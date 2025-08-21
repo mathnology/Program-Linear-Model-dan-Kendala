@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Program Linear - Model Matematika & Kendala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .math-input { font-family: 'Courier New', monospace; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl font-bold text-center mb-2">📊 Program Linear</h1>
+            <p class="text-xl text-center opacity-90">Pembelajaran Model Matematika & Kendala</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap justify-center mb-8 bg-white rounded-lg p-2 card-shadow">
+            <button onclick="showSection('teori')" id="tab-teori" class="tab-btn px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-blue-600 text-white">
+                📚 Teori Dasar
+            </button>
+            <button onclick="showSection('latihan')" id="tab-latihan" class="tab-btn px-6 py-3 rounded-lg font-medium transition-all duration-200 text-gray-600 hover:bg-gray-100">
+                ✏️ Latihan Soal
+            </button>
+            <button onclick="showSection('kuis')" id="tab-kuis" class="tab-btn px-6 py-3 rounded-lg font-medium transition-all duration-200 text-gray-600 hover:bg-gray-100">
+                🎯 Kuis Interaktif
+            </button>
+        </div>
+
+        <!-- Teori Section -->
+        <div id="section-teori" class="section">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Langkah-langkah -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        🎯 Langkah Membuat Model
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h3 class="font-semibold text-blue-700">1. Identifikasi Variabel</h3>
+                            <p class="text-gray-600">Tentukan variabel keputusan (biasanya x dan y)</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h3 class="font-semibold text-green-700">2. Fungsi Objektif</h3>
+                            <p class="text-gray-600">Tulis fungsi yang akan dimaksimumkan/diminimumkan</p>
+                        </div>
+                        <div class="border-l-4 border-orange-500 pl-4">
+                            <h3 class="font-semibold text-orange-700">3. Kendala</h3>
+                            <p class="text-gray-600">Tulis semua batasan dalam bentuk pertidaksamaan</p>
+                        </div>
+                        <div class="border-l-4 border-purple-500 pl-4">
+                            <h3 class="font-semibold text-purple-700">4. Kendala Non-negatif</h3>
+                            <p class="text-gray-600">Tambahkan x ≥ 0, y ≥ 0 (jika diperlukan)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        💡 Contoh Kasus
+                    </h2>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <p class="text-gray-700 mb-2"><strong>Soal:</strong></p>
+                        <p class="text-sm text-gray-600">Sebuah pabrik memproduksi meja (x) dan kursi (y). Keuntungan meja Rp50.000, kursi Rp30.000. Waktu produksi: meja 3 jam, kursi 2 jam. Total waktu tersedia 120 jam. Bahan baku: meja 2 unit, kursi 1 unit. Total bahan 80 unit.</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-blue-600">Variabel:</strong><br>
+                            <span class="math-input">x = jumlah meja, y = jumlah kursi</span>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-green-600">Fungsi Objektif:</strong><br>
+                            <span class="math-input">Maksimumkan Z = 50.000x + 30.000y</span>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="text-orange-600">Kendala:</strong><br>
+                            <span class="math-input">3x + 2y ≤ 120 (waktu)<br>2x + y ≤ 80 (bahan)<br>x ≥ 0, y ≥ 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latihan Section -->
+        <div id="section-latihan" class="section hidden">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    ✏️ Latihan Menulis Model
+                </h2>
+                
+                <div id="soal-latihan" class="mb-6">
+                    <!-- Soal akan dimuat di sini -->
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-semibold text-gray-700 mb-3">📝 Tulis Model Anda:</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600 mb-2">Variabel:</label>
+                                <textarea id="input-variabel" class="w-full p-3 border border-gray-300 rounded-lg math-input" rows="2" placeholder="Contoh: x = jumlah produk A, y = jumlah produk B"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600 mb-2">Fungsi Objektif:</label>
+                                <textarea id="input-objektif" class="w-full p-3 border border-gray-300 rounded-lg math-input" rows="2" placeholder="Contoh: Maksimumkan Z = 5x + 3y"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600 mb-2">Kendala:</label>
+                                <textarea id="input-kendala" class="w-full p-3 border border-gray-300 rounded-lg math-input" rows="4" placeholder="Contoh:&#10;2x + 3y ≤ 100&#10;x + y ≤ 50&#10;x ≥ 0, y ≥ 0"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 mt-6">
+                            <button onclick="cekJawaban()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                🔍 Cek Jawaban
+                            </button>
+                            <button onclick="soalBaru()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                                🔄 Soal Baru
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-gray-700 mb-3">💡 Bantuan & Feedback:</h3>
+                        <div id="feedback-area" class="bg-gray-50 p-4 rounded-lg min-h-[300px]">
+                            <p class="text-gray-600 text-center">Tulis model matematika Anda, lalu klik "Cek Jawaban" untuk mendapat feedback!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kuis Section -->
+        <div id="section-kuis" class="section hidden">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    🎯 Kuis Interaktif
+                </h2>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-medium">Soal <span id="nomor-soal">1</span> dari 5</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-medium">Skor: <span id="skor">0</span></span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <div id="soal-kuis" class="mb-6">
+                    <!-- Soal kuis akan dimuat di sini -->
+                </div>
+
+                <div id="pilihan-kuis" class="space-y-3 mb-6">
+                    <!-- Pilihan jawaban akan dimuat di sini -->
+                </div>
+
+                <div class="flex gap-3">
+                    <button id="btn-jawab" onclick="jawabKuis()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium disabled:bg-gray-400" disabled>
+                        ✅ Jawab
+                    </button>
+                    <button id="btn-lanjut" onclick="soalBerikutnya()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-medium hidden">
+                        ➡️ Lanjut
+                    </button>
+                </div>
+
+                <div id="hasil-kuis" class="mt-6 hidden">
+                    <!-- Hasil kuis akan ditampilkan di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data soal latihan
+        const soalLatihan = [
+            {
+                soal: "Sebuah toko roti memproduksi roti manis (x) dan roti tawar (y). Keuntungan roti manis Rp3.000 per buah, roti tawar Rp2.000 per buah. Waktu pembuatan: roti manis 15 menit, roti tawar 10 menit. Total waktu tersedia 8 jam. Tepung yang dibutuhkan: roti manis 200g, roti tawar 150g. Total tepung tersedia 12 kg.",
+                jawaban: {
+                    variabel: "x = jumlah roti manis, y = jumlah roti tawar",
+                    objektif: "Maksimumkan Z = 3000x + 2000y",
+                    kendala: "15x + 10y ≤ 480\n200x + 150y ≤ 12000\nx ≥ 0, y ≥ 0"
+                }
+            },
+            {
+                soal: "Pabrik tekstil memproduksi kemeja (x) dan celana (y). Keuntungan kemeja Rp25.000, celana Rp35.000. Mesin A: kemeja 2 jam, celana 3 jam, tersedia 60 jam. Mesin B: kemeja 1 jam, celana 2 jam, tersedia 40 jam.",
+                jawaban: {
+                    variabel: "x = jumlah kemeja, y = jumlah celana",
+                    objektif: "Maksimumkan Z = 25000x + 35000y",
+                    kendala: "2x + 3y ≤ 60\nx + 2y ≤ 40\nx ≥ 0, y ≥ 0"
+                }
+            },
+            {
+                soal: "Petani memiliki lahan 100 hektar untuk menanam jagung (x) dan kedelai (y). Keuntungan jagung Rp5 juta/ha, kedelai Rp4 juta/ha. Modal: jagung Rp2 juta/ha, kedelai Rp1,5 juta/ha. Total modal Rp180 juta. Tenaga kerja: jagung 3 orang/ha, kedelai 2 orang/ha. Tersedia 250 orang.",
+                jawaban: {
+                    variabel: "x = luas lahan jagung (ha), y = luas lahan kedelai (ha)",
+                    objektif: "Maksimumkan Z = 5000000x + 4000000y",
+                    kendala: "x + y ≤ 100\n2000000x + 1500000y ≤ 180000000\n3x + 2y ≤ 250\nx ≥ 0, y ≥ 0"
+                }
+            }
+        ];
+
+        // Data soal kuis
+        const soalKuis = [
+            {
+                soal: "Dalam masalah program linear, apa yang dimaksud dengan fungsi objektif?",
+                pilihan: [
+                    "Fungsi yang menunjukkan batasan-batasan masalah",
+                    "Fungsi yang akan dimaksimumkan atau diminimumkan",
+                    "Fungsi yang menunjukkan variabel keputusan",
+                    "Fungsi yang menunjukkan kendala non-negatif"
+                ],
+                jawaban: 1
+            },
+            {
+                soal: "Jika sebuah pabrik memproduksi produk A dengan keuntungan Rp5.000 dan produk B dengan keuntungan Rp3.000, maka fungsi objektif untuk memaksimumkan keuntungan adalah:",
+                pilihan: [
+                    "Z = 5000A - 3000B",
+                    "Z = 5000A + 3000B",
+                    "5000A + 3000B ≤ Z",
+                    "A + B = 5000 + 3000"
+                ],
+                jawaban: 1
+            },
+            {
+                soal: "Kendala 'x ≥ 0, y ≥ 0' dalam program linear disebut:",
+                pilihan: [
+                    "Kendala struktural",
+                    "Kendala fungsional",
+                    "Kendala non-negatif",
+                    "Kendala objektif"
+                ],
+                jawaban: 2
+            },
+            {
+                soal: "Jika waktu produksi produk A adalah 2 jam dan produk B adalah 3 jam, dengan total waktu tersedia 120 jam, maka kendalanya adalah:",
+                pilihan: [
+                    "2A - 3B ≤ 120",
+                    "2A + 3B = 120",
+                    "2A + 3B ≤ 120",
+                    "A + B ≤ 120"
+                ],
+                jawaban: 2
+            },
+            {
+                soal: "Dalam penulisan model program linear, langkah pertama yang harus dilakukan adalah:",
+                pilihan: [
+                    "Menentukan fungsi objektif",
+                    "Menentukan kendala",
+                    "Mengidentifikasi variabel keputusan",
+                    "Menggambar grafik"
+                ],
+                jawaban: 2
+            }
+        ];
+
+        let soalLatihanSaatIni = 0;
+        let soalKuisSaatIni = 0;
+        let skor = 0;
+        let jawabanTerpilih = -1;
+
+        // Fungsi untuk menampilkan section
+        function showSection(section) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            
+            // Tampilkan section yang dipilih
+            document.getElementById(`section-${section}`).classList.remove('hidden');
+            
+            // Update tab aktif
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            document.getElementById(`tab-${section}`).classList.add('bg-blue-600', 'text-white');
+            document.getElementById(`tab-${section}`).classList.remove('text-gray-600', 'hover:bg-gray-100');
+
+            // Inisialisasi section jika diperlukan
+            if (section === 'latihan') {
+                muatSoalLatihan();
+            } else if (section === 'kuis') {
+                mulaiKuis();
+            }
+        }
+
+        // Fungsi untuk memuat soal latihan
+        function muatSoalLatihan() {
+            const soal = soalLatihan[soalLatihanSaatIni];
+            document.getElementById('soal-latihan').innerHTML = `
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="font-semibold text-blue-800 mb-3">📋 Soal ${soalLatihanSaatIni + 1}:</h3>
+                    <p class="text-gray-700">${soal.soal}</p>
+                </div>
+            `;
+            
+            // Reset input
+            document.getElementById('input-variabel').value = '';
+            document.getElementById('input-objektif').value = '';
+            document.getElementById('input-kendala').value = '';
+            document.getElementById('feedback-area').innerHTML = '<p class="text-gray-600 text-center">Tulis model matematika Anda, lalu klik "Cek Jawaban" untuk mendapat feedback!</p>';
+        }
+
+        // Fungsi untuk cek jawaban latihan
+        function cekJawaban() {
+            const soal = soalLatihan[soalLatihanSaatIni];
+            const inputVariabel = document.getElementById('input-variabel').value.trim();
+            const inputObjektif = document.getElementById('input-objektif').value.trim();
+            const inputKendala = document.getElementById('input-kendala').value.trim();
+
+            let feedback = '<h4 class="font-semibold text-gray-800 mb-3">📊 Feedback:</h4>';
+            let benar = 0;
+            let total = 3;
+
+            // Cek variabel
+            if (inputVariabel.toLowerCase().includes('x') && inputVariabel.toLowerCase().includes('y')) {
+                feedback += '<div class="mb-3 p-3 bg-green-50 border-l-4 border-green-500"><span class="text-green-700">✅ Variabel: Benar!</span></div>';
+                benar++;
+            } else {
+                feedback += '<div class="mb-3 p-3 bg-red-50 border-l-4 border-red-500"><span class="text-red-700">❌ Variabel: Perlu diperbaiki</span><br><small class="text-gray-600">Jawaban yang benar: ' + soal.jawaban.variabel + '</small></div>';
+            }
+
+            // Cek objektif
+            if (inputObjektif.toLowerCase().includes('z') && (inputObjektif.toLowerCase().includes('maksimum') || inputObjektif.toLowerCase().includes('max'))) {
+                feedback += '<div class="mb-3 p-3 bg-green-50 border-l-4 border-green-500"><span class="text-green-700">✅ Fungsi Objektif: Benar!</span></div>';
+                benar++;
+            } else {
+                feedback += '<div class="mb-3 p-3 bg-red-50 border-l-4 border-red-500"><span class="text-red-700">❌ Fungsi Objektif: Perlu diperbaiki</span><br><small class="text-gray-600">Jawaban yang benar: ' + soal.jawaban.objektif + '</small></div>';
+            }
+
+            // Cek kendala
+            if (inputKendala.includes('≤') && inputKendala.includes('≥ 0')) {
+                feedback += '<div class="mb-3 p-3 bg-green-50 border-l-4 border-green-500"><span class="text-green-700">✅ Kendala: Benar!</span></div>';
+                benar++;
+            } else {
+                feedback += '<div class="mb-3 p-3 bg-red-50 border-l-4 border-red-500"><span class="text-red-700">❌ Kendala: Perlu diperbaiki</span><br><small class="text-gray-600">Jawaban yang benar:<br>' + soal.jawaban.kendala.replace(/\n/g, '<br>') + '</small></div>';
+            }
+
+            const persentase = Math.round((benar / total) * 100);
+            feedback += `<div class="mt-4 p-3 bg-blue-50 rounded"><strong>Skor: ${benar}/${total} (${persentase}%)</strong></div>`;
+
+            document.getElementById('feedback-area').innerHTML = feedback;
+        }
+
+        // Fungsi untuk soal baru
+        function soalBaru() {
+            soalLatihanSaatIni = (soalLatihanSaatIni + 1) % soalLatihan.length;
+            muatSoalLatihan();
+        }
+
+        // Fungsi untuk mulai kuis
+        function mulaiKuis() {
+            soalKuisSaatIni = 0;
+            skor = 0;
+            jawabanTerpilih = -1;
+            document.getElementById('skor').textContent = skor;
+            document.getElementById('hasil-kuis').classList.add('hidden');
+            muatSoalKuis();
+        }
+
+        // Fungsi untuk memuat soal kuis
+        function muatSoalKuis() {
+            if (soalKuisSaatIni >= soalKuis.length) {
+                tampilkanHasilKuis();
+                return;
+            }
+
+            const soal = soalKuis[soalKuisSaatIni];
+            document.getElementById('nomor-soal').textContent = soalKuisSaatIni + 1;
+            document.getElementById('progress-bar').style.width = `${((soalKuisSaatIni + 1) / soalKuis.length) * 100}%`;
+
+            document.getElementById('soal-kuis').innerHTML = `
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="font-semibold text-blue-800 mb-3">❓ Pertanyaan:</h3>
+                    <p class="text-gray-700">${soal.soal}</p>
+                </div>
+            `;
+
+            let pilihanHTML = '';
+            soal.pilihan.forEach((pilihan, index) => {
+                pilihanHTML += `
+                    <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                        <input type="radio" name="pilihan" value="${index}" onchange="pilihJawaban(${index})" class="mr-3">
+                        <span>${String.fromCharCode(65 + index)}. ${pilihan}</span>
+                    </label>
+                `;
+            });
+
+            document.getElementById('pilihan-kuis').innerHTML = pilihanHTML;
+            document.getElementById('btn-jawab').disabled = true;
+            document.getElementById('btn-lanjut').classList.add('hidden');
+            jawabanTerpilih = -1;
+        }
+
+        // Fungsi untuk memilih jawaban
+        function pilihJawaban(index) {
+            jawabanTerpilih = index;
+            document.getElementById('btn-jawab').disabled = false;
+        }
+
+        // Fungsi untuk menjawab kuis
+        function jawabKuis() {
+            const soal = soalKuis[soalKuisSaatIni];
+            const labels = document.querySelectorAll('#pilihan-kuis label');
+            
+            labels.forEach((label, index) => {
+                const input = label.querySelector('input');
+                input.disabled = true;
+                
+                if (index === soal.jawaban) {
+                    label.classList.add('bg-green-100', 'border-green-500');
+                    label.querySelector('span').classList.add('text-green-700', 'font-medium');
+                } else if (index === jawabanTerpilih && index !== soal.jawaban) {
+                    label.classList.add('bg-red-100', 'border-red-500');
+                    label.querySelector('span').classList.add('text-red-700');
+                }
+            });
+
+            if (jawabanTerpilih === soal.jawaban) {
+                skor += 20;
+                document.getElementById('skor').textContent = skor;
+            }
+
+            document.getElementById('btn-jawab').classList.add('hidden');
+            document.getElementById('btn-lanjut').classList.remove('hidden');
+        }
+
+        // Fungsi untuk soal berikutnya
+        function soalBerikutnya() {
+            soalKuisSaatIni++;
+            muatSoalKuis();
+        }
+
+        // Fungsi untuk menampilkan hasil kuis
+        function tampilkanHasilKuis() {
+            let pesan = '';
+            let warna = '';
+            
+            if (skor >= 80) {
+                pesan = 'Excellent! 🎉';
+                warna = 'text-green-600';
+            } else if (skor >= 60) {
+                pesan = 'Good Job! 👍';
+                warna = 'text-blue-600';
+            } else {
+                pesan = 'Keep Learning! 📚';
+                warna = 'text-orange-600';
+            }
+
+            document.getElementById('hasil-kuis').innerHTML = `
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <h3 class="text-2xl font-bold ${warna} mb-2">${pesan}</h3>
+                    <p class="text-xl mb-4">Skor Akhir: ${skor}/100</p>
+                    <button onclick="mulaiKuis()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        🔄 Ulangi Kuis
+                    </button>
+                </div>
+            `;
+            document.getElementById('hasil-kuis').classList.remove('hidden');
+            
+            // Sembunyikan elemen kuis
+            document.getElementById('soal-kuis').style.display = 'none';
+            document.getElementById('pilihan-kuis').style.display = 'none';
+            document.querySelector('.flex.gap-3').style.display = 'none';
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('teori');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972a4a832354fdec',t:'MTc1NTc4MDk5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
