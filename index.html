@@ -170,7 +170,7 @@
                     <!-- Pilihan jawaban akan dimuat di sini -->
                 </div>
 
-                <div class="flex gap-3">
+                <div id="tombol-kuis" class="flex gap-3">
                     <button id="btn-jawab" onclick="jawabKuis()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium disabled:bg-gray-400" disabled>
                         ✅ Jawab
                     </button>
@@ -369,6 +369,14 @@
             jawabanTerpilih = -1;
             document.getElementById('skor').textContent = skor;
             document.getElementById('hasil-kuis').classList.add('hidden');
+            
+            // Tampilkan kembali elemen kuis
+            document.getElementById('soal-kuis').style.display = 'block';
+            document.getElementById('pilihan-kuis').style.display = 'block';
+            document.getElementById('tombol-kuis').style.display = 'flex';
+            document.getElementById('btn-jawab').classList.remove('hidden');
+            document.getElementById('btn-lanjut').classList.add('hidden');
+            
             muatSoalKuis();
         }
 
@@ -394,7 +402,7 @@
             soal.pilihan.forEach((pilihan, index) => {
                 pilihanHTML += `
                     <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
-                        <input type="radio" name="pilihan" value="${index}" onchange="pilihJawaban(${index})" class="mr-3">
+                        <input type="radio" name="pilihan-${soalKuisSaatIni}" value="${index}" onchange="pilihJawaban(${index})" class="mr-3">
                         <span>${String.fromCharCode(65 + index)}. ${pilihan}</span>
                     </label>
                 `;
@@ -402,6 +410,7 @@
 
             document.getElementById('pilihan-kuis').innerHTML = pilihanHTML;
             document.getElementById('btn-jawab').disabled = true;
+            document.getElementById('btn-jawab').classList.remove('hidden');
             document.getElementById('btn-lanjut').classList.add('hidden');
             jawabanTerpilih = -1;
         }
@@ -473,9 +482,9 @@
             document.getElementById('hasil-kuis').classList.remove('hidden');
             
             // Sembunyikan elemen kuis
-            document.getElementById('soal-kuis').style.display = 'none';
-            document.getElementById('pilihan-kuis').style.display = 'none';
-            document.querySelector('.flex.gap-3').style.display = 'none';
+            document.getElementById('soal-kuis').innerHTML = '';
+            document.getElementById('pilihan-kuis').innerHTML = '';
+            document.getElementById('tombol-kuis').style.display = 'none';
         }
 
         // Inisialisasi
@@ -483,5 +492,5 @@
             showSection('teori');
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972a4a832354fdec',t:'MTc1NTc4MDk5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972a62ef6030fd1e',t:'MTc1NTc4MTk5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
